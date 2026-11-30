@@ -236,6 +236,18 @@ body.focus-open{overflow:hidden}
 .app-update-btn{flex:0 0 auto;padding:9px 12px;border:1px solid #8d7449;border-radius:11px;background:#172840;color:#f1d28e;font-size:11px;font-weight:800;white-space:nowrap}
 .app-update-btn:disabled{opacity:.65}
 .app-update-btn.updating{border-color:#67c69b;color:#a9e5d2}
+
+/* GPO study room mirrors the original police-exam focus interface */
+.gpo-focus{margin:14px 0 18px;padding:22px 18px;border:1px solid #344c66;border-radius:24px;background:linear-gradient(155deg,#172941,#101c2d);box-shadow:0 14px 32px #0003}
+.gpo-focus .timer-caption{margin-top:34px}.gpo-focus .clock{font-size:clamp(76px,19vw,112px);margin:18px 0 26px}
+.gpo-focus .seek{width:100%;margin:18px 0 8px}.gpo-focus .gpo-controls{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:8px;margin-top:30px}
+.gpo-focus .gpo-controls button{min-width:0;padding:17px 7px;border-radius:17px;font-weight:800}
+.gpo-focus .rest-start{width:100%;margin-top:14px}.gpo-focus .length-control{margin:28px 0 18px}
+.gpo-focus .timer-status{text-align:center;color:#67c69b;margin:24px 0}.gpo-focus .cycle-progress{text-align:center;margin-top:24px}
+.gpo-focus .cycle-dots{display:flex;justify-content:center;gap:12px;margin:18px 0}.gpo-focus .cycle-dots button{width:54px;height:54px;border-radius:50%}
+.gpo-start-subject{margin-top:14px;padding:13px 18px;border:0;border-radius:12px;background:linear-gradient(135deg,#f1d28e,#d8ad60);color:#15263b;font-weight:850}
+.gpo-week,.gpo-syllabus,.gpo-pass{border-radius:18px}
+@media(max-width:390px){.gpo-focus{padding:18px 13px}.gpo-focus .gpo-controls button{font-size:12px}.gpo-focus .cycle-dots button{width:46px;height:46px}}
 </style>
 </head>
 <body>
@@ -304,9 +316,30 @@ body.focus-open{overflow:hidden}
    <div><strong>100</strong><span>คิดวิเคราะห์</span></div><div><strong>50</strong><span>ภาษาอังกฤษ</span></div><div><strong>50</strong><span>ข้าราชการที่ดี</span></div>
   </div>
   <section class="gpo-today">
-   <div class="duty-kicker">TODAY'S STUDY MISSION</div><div class="gpo-date" id="gpoTodayDate"></div>
+   <div class="duty-kicker">TODAY'S STUDY MISSION · ภารกิจประจำวัน</div><div class="gpo-date" id="gpoTodayDate"></div>
    <div class="gpo-today-subject" id="gpoTodaySubject"></div><div class="gpo-topic" id="gpoTodayTopic"></div>
+   <button type="button" class="gpo-start-subject" id="gpoUseToday">เลือกวิชานี้เพื่อเริ่มอ่าน ↓</button>
    <label class="gpo-check"><input type="checkbox" id="gpoTodayDone"> อ่านวิชาของวันนี้เสร็จแล้ว</label>
+  </section>
+  <section class="gpo-focus panel">
+   <label class="label" for="gpoSubject">เลือกวิชาที่ต้องการอ่าน</label>
+   <div class="select-wrap"><select id="gpoSubject">
+    <option>คิดวิเคราะห์ · เชิงปริมาณ</option><option>คิดวิเคราะห์ · เชิงภาษา</option><option>คิดวิเคราะห์ · เชิงนามธรรม</option><option>ภาษาอังกฤษ</option><option>ข้าราชการที่ดี</option>
+   </select></div>
+   <div class="subject-note" id="gpoSubjectNote">จำนวนและการคำนวณพื้นฐาน · อัตราส่วน ร้อยละ และโจทย์ปัญหา</div>
+   <div class="timer-caption">FOCUS SESSION</div>
+   <div class="clock" id="gpoClock">25:00</div>
+   <input class="seek" id="gpoSeek" type="range" min="1" max="1500" value="1500" aria-label="ปรับเวลาอ่าน">
+   <div class="seek-labels"><span>เริ่มต้น</span><span id="gpoRemain">เหลือ 25 นาที</span></div>
+   <div class="controls gpo-controls"><button class="primary" id="gpoStart">▶ เริ่มอ่าน</button><button id="gpoPause">Ⅱ พัก</button><button id="gpoReset">↺ เริ่มใหม่</button></div>
+   <button class="rest-start" id="gpoRestStart" disabled>☕ พัก 5 นาที · หลังจบรอบอ่าน</button>
+   <div class="length-control"><span>เวลาต่อรอบ</span><button id="gpoMinus">−</button><strong id="gpoLength">25 นาที</strong><button id="gpoPlus">+</button></div>
+   <div class="timer-status" id="gpoStatus">พร้อมเริ่มภารกิจ</div>
+   <div class="cycle-progress" id="gpoCycleProgress">อ่านแล้ว 0 / 4 รอบ · รอบถัดไป 1</div>
+   <div class="cycle-dots" id="gpoCycleDots"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button></div>
+   <div class="cycle-hint">แตะหมายเลขเพื่อทำเครื่องหมายรอบที่อ่านจบแล้ว · บันทึกอัตโนมัติ</div>
+   <button class="focus-launch" id="gpoFocusOpen">⛶ เข้าสู่ Focus Mode</button>
+   <button class="notes-launch" id="gpoNotesOpen">⇩ ส่งออกกระดาษสำหรับจด</button>
   </section>
   <section class="gpo-week">
    <div class="gpo-week-head"><h2>ตารางอ่าน 7 วัน</h2><span id="gpoWeekProgress"></span></div>
@@ -454,6 +487,8 @@ completedSessions=completedRounds.filter(Boolean).length;
 function saveCompletedRounds(){try{localStorage.setItem(roundStorageKey,JSON.stringify(completedRounds));}catch(e){$("status").textContent="ไม่สามารถบันทึกรอบการอ่านในอุปกรณ์นี้ได้";}}
 function toggleRound(index){completedRounds[index]=!completedRounds[index];completedSessions=completedRounds.filter(Boolean).length;saveCompletedRounds();show();$("status").textContent=completedRounds[index]?"บันทึกว่าจบรอบที่ "+(index+1)+" แล้ว":"ยกเลิกเครื่องหมายรอบที่ "+(index+1);}
 function markNextRound(){const next=completedRounds.findIndex(v=>!v);if(next>=0)completedRounds[next]=true;completedSessions=completedRounds.filter(Boolean).length;saveCompletedRounds();}
+function activeStudySubject(){return !$("gpoView").classList.contains("view-hidden")&&$("gpoSubject")?$("gpoSubject").value:$("subject").value;}
+function syncGpoTimer(){if(!$("gpoClock"))return;$("gpoClock").textContent=$("clock").textContent;$("gpoSeek").max=String(duration);$("gpoSeek").value=String(Math.max(1,remaining));$("gpoRemain").textContent=$("remainText").textContent;$("gpoLength").textContent=$("lengthText").textContent;$("gpoRestStart").disabled=!breakAvailable;$("gpoRestStart").textContent=$("restStart").textContent;$("gpoStatus").textContent=$("status").textContent;$("gpoCycleProgress").textContent=$("cycleProgress").textContent;[...$("gpoCycleDots").children].forEach((d,i)=>{d.classList.toggle("done",completedRounds[i]);d.textContent=completedRounds[i]?"✓":String(i+1);d.setAttribute("aria-pressed",String(completedRounds[i]));});}
 function show(){
  const m=Math.floor(remaining/60),s=remaining%60;
  const time=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
@@ -465,7 +500,7 @@ function show(){
  const remain="เหลือ "+(remaining%60?Math.ceil(remaining/60):remaining/60)+" นาที";
  $("remainText").textContent=remain;
  $("lengthText").textContent=minutes+" นาที";
- if($("focusClock")){$("focusClock").textContent=time;$("focusFill").style.width=pct+"%";$("focusRemain").textContent=remain;$("focusSubject").textContent=$("subject").value}
+ if($("focusClock")){$("focusClock").textContent=time;$("focusFill").style.width=pct+"%";$("focusRemain").textContent=remain;$("focusSubject").textContent=activeStudySubject()}
  $("restStart").disabled=!breakAvailable;
  $("focusRestStart").disabled=!breakAvailable;
  const restLabel=breakKind==="long"?"☕ พักยาว 30 นาที":"☕ พัก 5 นาที";
@@ -478,6 +513,7 @@ function show(){
  $("focusStart").textContent=timerMode==="break"?(remaining===0?"▶ เริ่มอ่านต่อ":breakKind==="long"?"▶ เริ่มพักยาวต่อ":"▶ เริ่มพักต่อ"):"▶ เริ่มอ่าน";
  $("cycleProgress").textContent=completedSessions>=4?"ครบ 4 รอบ · พักยาว 30 นาที":`อ่านแล้ว ${completedSessions} / 4 รอบ · รอบถัดไป ${Math.min(completedSessions+1,4)}`;
  [...$("cycleDots").children].forEach((dot,i)=>{dot.classList.toggle("done",completedRounds[i]);dot.textContent=completedRounds[i]?"✓":String(i+1);dot.setAttribute("aria-pressed",String(completedRounds[i]));});
+ syncGpoTimer();
 }
 function stop(){if(interval)clearInterval(interval);interval=null;endAt=null}
 function alertCompletion(message){
@@ -562,7 +598,7 @@ $("minus").addEventListener("click",()=>changeLength(-5));
 $("plus").addEventListener("click",()=>changeLength(5));
 function openFocus(){
  $("focusOverlay").classList.add("active");document.body.classList.add("focus-open");
- $("focusSubject").textContent=$("subject").value;show();
+ $("focusSubject").textContent=activeStudySubject();show();
 }
 function closeFocus(){$("focusOverlay").classList.remove("active");document.body.classList.remove("focus-open")}
 $("focusOpen").addEventListener("click",openFocus);
@@ -870,6 +906,15 @@ show();
   byId("gpoWeekList").querySelectorAll("input[data-gpo-date]").forEach(el=>el.addEventListener("change",()=>{gpoDone[el.dataset.gpoDate]=el.checked;saveGpoDone();renderGpo()}));
  }
  byId("gpoTodayDone").addEventListener("change",e=>{const key=gpoDateKey(new Date());gpoDone[key]=e.target.checked;saveGpoDone();renderGpo()});
+ byId("gpoUseToday").addEventListener("click",()=>{const today=gpoEntry(new Date());byId("gpoSubject").value=today.subject;byId("gpoSubject").dispatchEvent(new Event("change"));byId("gpoSubject").scrollIntoView({behavior:"smooth",block:"center"});});
+ const gpoTopics={"คิดวิเคราะห์ · เชิงปริมาณ":"จำนวนและการคำนวณพื้นฐาน · อัตราส่วน ร้อยละ และโจทย์ปัญหา","คิดวิเคราะห์ · เชิงภาษา":"อ่านจับใจความ · สรุปความ · ตีความบทความ","คิดวิเคราะห์ · เชิงนามธรรม":"อนุกรม · ความสัมพันธ์ · สัญลักษณ์ · รูปภาพและเหตุผล","ภาษาอังกฤษ":"คำศัพท์ สำนวน Grammar และ Reading","ข้าราชการที่ดี":"กฎหมายและระเบียบที่เกี่ยวข้องกับการเป็นข้าราชการ"};
+ byId("gpoSubject").addEventListener("change",e=>{byId("gpoSubjectNote").textContent=gpoTopics[e.target.value]||"";byId("gpoStatus").textContent="เลือกวิชา: "+e.target.value;});
+ byId("gpoStart").addEventListener("click",startTimer);byId("gpoPause").addEventListener("click",()=>byId("pause").click());byId("gpoReset").addEventListener("click",()=>byId("reset").click());byId("gpoRestStart").addEventListener("click",startBreak);
+ byId("gpoMinus").addEventListener("click",()=>changeLength(-5));byId("gpoPlus").addEventListener("click",()=>changeLength(5));byId("gpoSeek").addEventListener("input",e=>seekTimer(e.target.value));
+ [...byId("gpoCycleDots").children].forEach((dot,i)=>dot.addEventListener("click",()=>toggleRound(i)));
+ byId("gpoFocusOpen").addEventListener("click",openFocus);
+ byId("gpoNotesOpen").addEventListener("click",()=>{byId("subject").value="ภาษาอังกฤษ";byId("subject").dispatchEvent(new Event("change"));byId("notesOpen").click();});
+
  byId("navGpo").addEventListener("click",()=>{byId("studyView").classList.add("view-hidden");byId("dutyView").classList.add("view-hidden");byId("gpoView").classList.remove("view-hidden");byId("navGpo").classList.add("active");byId("navStudy").classList.remove("active");byId("navDuty").classList.remove("active");renderGpo()});
  byId("navDuty").addEventListener("click",()=>{
   byId("studyView").classList.add("view-hidden");byId("dutyView").classList.remove("view-hidden");byId("gpoView").classList.add("view-hidden");
