@@ -341,11 +341,6 @@ body.focus-open{overflow:hidden}
    <button class="focus-launch" id="gpoFocusOpen">⛶ เข้าสู่ Focus Mode</button>
    <button class="notes-launch" id="gpoNotesOpen">⇩ ส่งออกกระดาษสำหรับจด</button>
   </section>
-  <section class="gpo-week">
-   <div class="gpo-week-head"><h2>ตารางอ่าน 7 วัน</h2><span id="gpoWeekProgress"></span></div>
-   <div id="gpoWeekList" class="gpo-week-list"></div>
-   <p class="schedule-note">ติ๊กแต่ละวันเพื่อบันทึกความคืบหน้า ระบบจำสถานะไว้ในเบราว์เซอร์เครื่องนี้ แม้ปิดแอปแล้วกลับมาใหม่</p>
-  </section>
   <details class="gpo-syllabus" open><summary>ขอบเขตวิชาที่สอบตามประกาศ ก.พ.</summary>
    <div class="gpo-syllabus-body">
     <h3>1. ความสามารถในการคิดวิเคราะห์ · 100 คะแนน</h3>
@@ -898,12 +893,6 @@ show();
   byId("gpoTodayDate").textContent=today.toLocaleDateString("th-TH",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   byId("gpoTodaySubject").textContent=entry.subject;byId("gpoTodayTopic").textContent=entry.topic;
   byId("gpoTodayDone").checked=!!gpoDone[entry.key];
-  const monday=new Date(today);monday.setDate(today.getDate()-((today.getDay()+6)%7));
-  const days=Array.from({length:7},(_,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);return gpoEntry(d)});
-  const done=days.filter(x=>gpoDone[x.key]).length;
-  byId("gpoWeekProgress").textContent=done+" / 7 วัน";
-  byId("gpoWeekList").innerHTML=days.map((x,i)=>'<label class="gpo-day'+(x.key===entry.key?' today':'')+'"><input type="checkbox" data-gpo-date="'+x.key+'" '+(gpoDone[x.key]?'checked':'')+'><span><span class="gpo-day-name">'+x.day+'</span><br><span class="gpo-day-subject">'+x.subject+'</span><div class="gpo-day-topic">'+x.topic+'</div></span><span>'+(gpoDone[x.key]?'✓':'')+'</span></label>').join("");
-  byId("gpoWeekList").querySelectorAll("input[data-gpo-date]").forEach(el=>el.addEventListener("change",()=>{gpoDone[el.dataset.gpoDate]=el.checked;saveGpoDone();renderGpo()}));
  }
  byId("gpoTodayDone").addEventListener("change",e=>{const key=gpoDateKey(new Date());gpoDone[key]=e.target.checked;saveGpoDone();renderGpo()});
  byId("gpoUseToday").addEventListener("click",()=>{const today=gpoEntry(new Date());byId("gpoSubject").value=today.subject;byId("gpoSubject").dispatchEvent(new Event("change"));byId("gpoSubject").scrollIntoView({behavior:"smooth",block:"center"});});
