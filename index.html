@@ -135,6 +135,17 @@ body.focus-open{overflow:hidden}
 .app-nav button{padding:12px 8px;border:1px solid transparent;background:transparent;color:#91a2b7;font-size:12px}
 .app-nav button.active{background:linear-gradient(135deg,#f1d28e,#d8ad60);color:#15263b;border:0;box-shadow:0 5px 16px #0003}
 .view-hidden{display:none!important}
+.gpo-score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.gpo-score-grid>div{padding:13px 6px;text-align:center;border:1px solid #354a61;border-radius:13px;background:#111e30}
+.gpo-score-grid strong{display:block;color:#f1d28e;font-size:24px}.gpo-score-grid span{font-size:10px;color:#b9c7d7}
+.gpo-today,.gpo-week,.gpo-syllabus,.gpo-pass{padding:16px;margin:12px 0;border:1px solid #354a61;border-radius:16px;background:linear-gradient(155deg,#172941,#101c2d)}
+.gpo-date{font-size:11px;color:#a9b9ca;margin-top:9px}.gpo-today-subject{font-size:20px;font-weight:900;color:#f4d38b;margin:7px 0}.gpo-topic{font-size:12px;color:#c5d1df;line-height:1.6}
+.gpo-check{display:flex;align-items:center;gap:10px;margin-top:14px;padding:11px;border-radius:10px;background:#0b192a;color:#f1d28e;font-size:12px}.gpo-check input{width:20px;height:20px;accent-color:#d9b15f}
+.gpo-week-head{display:flex;align-items:center;justify-content:space-between}.gpo-week h2{font-size:17px;margin:0}.gpo-week-head span{font-size:11px;color:#f1d28e}
+.gpo-week-list{display:grid;gap:8px;margin-top:12px}.gpo-day{display:grid;grid-template-columns:42px 1fr 26px;align-items:center;gap:9px;padding:10px;border-radius:11px;background:#0b192a;border:1px solid #293b51}
+.gpo-day.today{border-color:#d7b66e}.gpo-day input{width:20px;height:20px;accent-color:#d9b15f}.gpo-day-name{font-size:10px;color:#f1d28e;font-weight:900}.gpo-day-subject{font-size:12px;font-weight:800;color:#eef3f8}.gpo-day-topic{font-size:10px;color:#91a2b7;margin-top:3px;line-height:1.45}
+.gpo-syllabus summary{color:#f1d28e;font-weight:850;font-size:13px;cursor:pointer}.gpo-syllabus-body{font-size:11px;color:#c5d1df;line-height:1.65}.gpo-syllabus-body h3{color:#f1d28e;font-size:12px;margin:15px 0 5px}.gpo-syllabus-body ul{padding-left:19px;margin:5px 0}
+.gpo-pass{font-size:12px;line-height:1.8;color:#d6e0eb;border-color:#8d7449}.gpo-pass b{color:#f1d28e}.gpo-official{display:block;text-align:center;padding:14px;margin-top:12px;border:1px solid #8d7449;border-radius:12px;color:#f1d28e;text-decoration:none;font-size:12px;font-weight:800}
 .duty-view{display:block}
 .duty-hero{padding:18px;border:1px solid #8d7449;border-radius:19px;background:linear-gradient(135deg,#1b3048,#122238);box-shadow:0 12px 30px #0003;margin-bottom:13px}
 .duty-kicker{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:900}
@@ -234,6 +245,7 @@ body.focus-open{overflow:hidden}
  <nav class="app-nav" aria-label="เมนูหลัก">
   <button class="active" id="navStudy" type="button">📚 STUDY ROOM</button>
   <button id="navDuty" type="button">🗓 DUTY SCHEDULE</button>
+  <button id="navGpo" type="button">🎯 ก.พ. 2570</button>
  </nav>
  <div id="studyView">
  <section class="intro"><h1>ว่าที่ผู้หมวด<br>วันนี้จะลุยวิชาอะไรดี?</h1><p>เลือกหนึ่งวิชา แล้วเริ่มโฟกัสกับเป้าหมายของเรา</p></section>
@@ -280,6 +292,38 @@ body.focus-open{overflow:hidden}
  </main>
 
  </div>
+ <section id="gpoView" class="duty-view view-hidden" aria-label="แผนอ่านสอบ ก.พ. 2570">
+  <div class="duty-hero">
+   <div class="duty-kicker">MISSION INSPECTOR · OCSC EXAM 2570</div>
+   <div class="duty-today-label">แผนอ่านหนังสือวันละ 1 วิชา</div>
+   <div class="duty-status">ภารกิจพิชิต ก.พ.</div>
+   <div class="duty-detail">อ่านวันละหนึ่งวิชา สะสมความเข้าใจและทำโจทย์อย่างต่อเนื่อง</div>
+   <div class="duty-countdown">Paper & Pencil: 25 กรกฎาคม 2570 · e-Exam: มีหลายรอบ มี.ค.–พ.ค. 2570</div>
+  </div>
+  <div class="gpo-score-grid">
+   <div><strong>100</strong><span>คิดวิเคราะห์</span></div><div><strong>50</strong><span>ภาษาอังกฤษ</span></div><div><strong>50</strong><span>ข้าราชการที่ดี</span></div>
+  </div>
+  <section class="gpo-today">
+   <div class="duty-kicker">TODAY'S STUDY MISSION</div><div class="gpo-date" id="gpoTodayDate"></div>
+   <div class="gpo-today-subject" id="gpoTodaySubject"></div><div class="gpo-topic" id="gpoTodayTopic"></div>
+   <label class="gpo-check"><input type="checkbox" id="gpoTodayDone"> อ่านวิชาของวันนี้เสร็จแล้ว</label>
+  </section>
+  <section class="gpo-week">
+   <div class="gpo-week-head"><h2>ตารางอ่าน 7 วัน</h2><span id="gpoWeekProgress"></span></div>
+   <div id="gpoWeekList" class="gpo-week-list"></div>
+   <p class="schedule-note">ติ๊กแต่ละวันเพื่อบันทึกความคืบหน้า ระบบจำสถานะไว้ในเบราว์เซอร์เครื่องนี้ แม้ปิดแอปแล้วกลับมาใหม่</p>
+  </section>
+  <details class="gpo-syllabus" open><summary>ขอบเขตวิชาที่สอบตามประกาศ ก.พ.</summary>
+   <div class="gpo-syllabus-body">
+    <h3>1. ความสามารถในการคิดวิเคราะห์ · 100 คะแนน</h3>
+    <ul><li>เชิงภาษา: การใช้ภาษาไทยเพื่อสื่อสาร อ่านจับใจความ สรุปความ และตีความ</li><li>เชิงนามธรรม: ความสัมพันธ์ของคำ ข้อความ รูปภาพ สัญลักษณ์ และการสรุปเหตุผล</li><li>เชิงปริมาณ: คณิตศาสตร์พื้นฐาน เปรียบเทียบ/วิเคราะห์ปริมาณ และประเมินความเพียงพอของข้อมูล</li></ul>
+    <h3>2. ภาษาอังกฤษ · 50 คะแนน</h3><ul><li>คำศัพท์และสำนวน</li><li>โครงสร้างประโยคและการใช้ภาษาให้เหมาะกับบริบท</li><li>Reading: อ่านและจับใจความจากข้อความหรือบทความ</li><li>Writing: การเขียนภาษาอังกฤษระดับเบื้องต้น</li></ul>
+    <h3>3. ความรู้และลักษณะการเป็นข้าราชการที่ดี · 50 คะแนน</h3><ul><li>ระเบียบบริหารราชการแผ่นดิน</li><li>หลักการบริหารกิจการบ้านเมืองที่ดี</li><li>วิธีปฏิบัติราชการทางปกครอง</li><li>หน้าที่และความรับผิดในการปฏิบัติหน้าที่ราชการ</li><li>เจตคติและจริยธรรมสำหรับข้าราชการ</li></ul>
+   </div>
+  </details>
+  <div class="gpo-pass"><b>เกณฑ์ผ่านระดับปริญญาตรี</b><br>คิดวิเคราะห์ ≥ 60/100 · อังกฤษ ≥ 25/50 · ข้าราชการที่ดี ≥ 30/50<br><b>ต้องผ่านครบทั้ง 3 วิชาแยกกัน</b></div>
+  <a class="gpo-official" href="https://job3.ocsc.go.th/" target="_blank" rel="noopener">เข้าสู่ระบบสมัครสอบ ก.พ. อย่างเป็นทางการ ↗</a>
+ </section>
  <section id="dutyView" class="duty-view view-hidden" aria-label="ตารางเวร">
   <div class="duty-hero">
    <div class="duty-kicker">DUTY SCHEDULE · PERSONAL ROSTER</div>
@@ -796,12 +840,40 @@ show();
   }
  });
  byId("navStudy").addEventListener("click",()=>{
-  byId("studyView").classList.remove("view-hidden");byId("dutyView").classList.add("view-hidden");
-  byId("navStudy").classList.add("active");byId("navDuty").classList.remove("active");
+  byId("studyView").classList.remove("view-hidden");byId("dutyView").classList.add("view-hidden");byId("gpoView").classList.add("view-hidden");
+  byId("navStudy").classList.add("active");byId("navDuty").classList.remove("active");byId("navGpo").classList.remove("active");
  });
+ const gpoPlan=[
+  {day:"จันทร์",subject:"คิดวิเคราะห์ · เชิงปริมาณ",topic:"จำนวนและการคำนวณพื้นฐาน · อัตราส่วน ร้อยละ และโจทย์ปัญหา"},
+  {day:"อังคาร",subject:"ภาษาอังกฤษ",topic:"คำศัพท์และสำนวน · ความหมายจากบริบท"},
+  {day:"พุธ",subject:"ข้าราชการที่ดี",topic:"ระเบียบบริหารราชการแผ่นดิน"},
+  {day:"พฤหัสบดี",subject:"คิดวิเคราะห์ · เชิงภาษา",topic:"อ่านจับใจความ · สรุปความ · ตีความบทความ"},
+  {day:"ศุกร์",subject:"ภาษาอังกฤษ",topic:"Grammar · โครงสร้างประโยค · การใช้ภาษา"},
+  {day:"เสาร์",subject:"ข้าราชการที่ดี",topic:"หมุนเวียน: บริหารกิจการบ้านเมืองที่ดี / วิธีปฏิบัติราชการทางปกครอง / หน้าที่ความรับผิด / จริยธรรม"},
+  {day:"อาทิตย์",subject:"คิดวิเคราะห์ · เชิงนามธรรม",topic:"อนุกรม · ความสัมพันธ์ · สัญลักษณ์ · รูปภาพและเหตุผล"}
+ ];
+ const gpoStoreKey="missionInspectorGpoStudyDoneV1";
+ let gpoDone={};try{gpoDone=JSON.parse(localStorage.getItem(gpoStoreKey)||"{}")||{};}catch(e){}
+ const gpoDateKey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ function gpoEntry(d){const ix=(d.getDay()+6)%7;const plan=gpoPlan[ix];return {key:gpoDateKey(d),...plan};}
+ function saveGpoDone(){try{localStorage.setItem(gpoStoreKey,JSON.stringify(gpoDone));}catch(e){}}
+ function renderGpo(){
+  const today=new Date(),entry=gpoEntry(today);
+  byId("gpoTodayDate").textContent=today.toLocaleDateString("th-TH",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  byId("gpoTodaySubject").textContent=entry.subject;byId("gpoTodayTopic").textContent=entry.topic;
+  byId("gpoTodayDone").checked=!!gpoDone[entry.key];
+  const monday=new Date(today);monday.setDate(today.getDate()-((today.getDay()+6)%7));
+  const days=Array.from({length:7},(_,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);return gpoEntry(d)});
+  const done=days.filter(x=>gpoDone[x.key]).length;
+  byId("gpoWeekProgress").textContent=done+" / 7 วัน";
+  byId("gpoWeekList").innerHTML=days.map((x,i)=>'<label class="gpo-day'+(x.key===entry.key?' today':'')+'"><input type="checkbox" data-gpo-date="'+x.key+'" '+(gpoDone[x.key]?'checked':'')+'><span><span class="gpo-day-name">'+x.day+'</span><br><span class="gpo-day-subject">'+x.subject+'</span><div class="gpo-day-topic">'+x.topic+'</div></span><span>'+(gpoDone[x.key]?'✓':'')+'</span></label>').join("");
+  byId("gpoWeekList").querySelectorAll("input[data-gpo-date]").forEach(el=>el.addEventListener("change",()=>{gpoDone[el.dataset.gpoDate]=el.checked;saveGpoDone();renderGpo()}));
+ }
+ byId("gpoTodayDone").addEventListener("change",e=>{const key=gpoDateKey(new Date());gpoDone[key]=e.target.checked;saveGpoDone();renderGpo()});
+ byId("navGpo").addEventListener("click",()=>{byId("studyView").classList.add("view-hidden");byId("dutyView").classList.add("view-hidden");byId("gpoView").classList.remove("view-hidden");byId("navGpo").classList.add("active");byId("navStudy").classList.remove("active");byId("navDuty").classList.remove("active");renderGpo()});
  byId("navDuty").addEventListener("click",()=>{
-  byId("studyView").classList.add("view-hidden");byId("dutyView").classList.remove("view-hidden");
-  byId("navDuty").classList.add("active");byId("navStudy").classList.remove("active");renderDuty();
+  byId("studyView").classList.add("view-hidden");byId("dutyView").classList.remove("view-hidden");byId("gpoView").classList.add("view-hidden");
+  byId("navDuty").classList.add("active");byId("navStudy").classList.remove("active");byId("navGpo").classList.remove("active");renderDuty();
  });
  renderDuty();
 })();
