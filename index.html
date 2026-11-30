@@ -323,7 +323,7 @@ body.focus-open{overflow:hidden}
   <section class="gpo-focus panel">
    <label class="label" for="gpoSubject">เลือกวิชาที่ต้องการอ่าน</label>
    <div class="select-wrap"><select id="gpoSubject">
-    <option>คณิตศาสตร์</option><option>การใช้ภาษาไทยเพื่อสื่อสาร</option><option>คิดวิเคราะห์ · เชิงนามธรรม</option><option>ภาษาอังกฤษ</option><option>ข้าราชการที่ดี</option>
+    <option>คณิตศาสตร์</option><option>การใช้ภาษาไทยเพื่อสื่อสาร</option><option>ภาษาอังกฤษ</option><option>ข้าราชการที่ดี</option>
    </select></div>
    <div class="subject-note" id="gpoSubjectNote">คณิตศาสตร์พื้นฐาน · จำนวน อัตราส่วน ร้อยละ และโจทย์ปัญหา</div>
    <div class="timer-caption">FOCUS SESSION</div>
@@ -880,7 +880,7 @@ show();
   {day:"พฤหัสบดี",subject:"การใช้ภาษาไทยเพื่อสื่อสาร",topic:"อ่านจับใจความ · สรุปความ · ตีความบทความ"},
   {day:"ศุกร์",subject:"ภาษาอังกฤษ",topic:"Grammar · โครงสร้างประโยค · การใช้ภาษา"},
   {day:"เสาร์",subject:"ข้าราชการที่ดี",topic:"หมุนเวียน: บริหารกิจการบ้านเมืองที่ดี / วิธีปฏิบัติราชการทางปกครอง / หน้าที่ความรับผิด / จริยธรรม"},
-  {day:"อาทิตย์",subject:"คิดวิเคราะห์ · เชิงนามธรรม",topic:"อนุกรม · ความสัมพันธ์ · สัญลักษณ์ · รูปภาพและเหตุผล"}
+  {day:"อาทิตย์",subject:"คณิตศาสตร์",topic:"โจทย์คณิตศาสตร์ประยุกต์ · การคิดเชิงเหตุผลและวิเคราะห์รูปแบบ"}
  ];
  function gpoEntry(d){const ix=(d.getDay()+6)%7;return gpoPlan[ix];}
  function renderGpo(){
@@ -889,7 +889,7 @@ show();
   byId("gpoTodaySubject").textContent=entry.subject;byId("gpoTodayTopic").textContent=entry.topic;
  }
  byId("gpoUseToday").addEventListener("click",()=>{const today=gpoEntry(new Date());byId("gpoSubject").value=today.subject;byId("gpoSubject").dispatchEvent(new Event("change"));byId("gpoSubject").scrollIntoView({behavior:"smooth",block:"center"});});
- const gpoTopics={"คณิตศาสตร์":"คณิตศาสตร์พื้นฐาน · จำนวน อัตราส่วน ร้อยละ และโจทย์ปัญหา","การใช้ภาษาไทยเพื่อสื่อสาร":"อ่านจับใจความ · สรุปความ · ตีความบทความ","คิดวิเคราะห์ · เชิงนามธรรม":"อนุกรม · ความสัมพันธ์ · สัญลักษณ์ · รูปภาพและเหตุผล","ภาษาอังกฤษ":"คำศัพท์ สำนวน Grammar และ Reading","ข้าราชการที่ดี":"กฎหมายและระเบียบที่เกี่ยวข้องกับการเป็นข้าราชการ"};
+ const gpoTopics={"คณิตศาสตร์":"คณิตศาสตร์พื้นฐาน · จำนวน อัตราส่วน ร้อยละ และโจทย์ปัญหา","การใช้ภาษาไทยเพื่อสื่อสาร":"อ่านจับใจความ · สรุปความ · ตีความบทความ","คณิตศาสตร์":"คณิตศาสตร์พื้นฐาน · การคิดเชิงเหตุผลและโจทย์ประยุกต์","ภาษาอังกฤษ":"คำศัพท์ สำนวน Grammar และ Reading","ข้าราชการที่ดี":"กฎหมายและระเบียบที่เกี่ยวข้องกับการเป็นข้าราชการ"};
  byId("gpoSubject").addEventListener("change",e=>{byId("gpoSubjectNote").textContent=gpoTopics[e.target.value]||"";byId("gpoStatus").textContent="เลือกวิชา: "+e.target.value;});
  byId("gpoStart").addEventListener("click",startTimer);byId("gpoPause").addEventListener("click",()=>byId("pause").click());byId("gpoReset").addEventListener("click",()=>byId("reset").click());byId("gpoRestStart").addEventListener("click",startBreak);
  byId("gpoMinus").addEventListener("click",()=>changeLength(-5));byId("gpoPlus").addEventListener("click",()=>changeLength(5));byId("gpoSeek").addEventListener("input",e=>seekTimer(e.target.value));
