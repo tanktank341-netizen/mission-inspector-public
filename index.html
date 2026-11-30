@@ -913,7 +913,7 @@ show();
  byId("gpoMinus").addEventListener("click",()=>changeLength(-5));byId("gpoPlus").addEventListener("click",()=>changeLength(5));byId("gpoSeek").addEventListener("input",e=>seekTimer(e.target.value));
  [...byId("gpoCycleDots").children].forEach((dot,i)=>dot.addEventListener("click",()=>toggleRound(i)));
  byId("gpoFocusOpen").addEventListener("click",openFocus);
- byId("gpoNotesOpen").addEventListener("click",()=>{byId("subject").value="ภาษาอังกฤษ";byId("subject").dispatchEvent(new Event("change"));byId("notesOpen").click();});
+ byId("gpoNotesOpen").addEventListener("click",()=>{const sel=byId("subject"),value=byId("gpoSubject").value,opt=document.createElement("option");opt.value=value;opt.textContent=value;sel.appendChild(opt);sel.value=value;byId("notesOpen").click();setTimeout(()=>{opt.remove();},1000);});
 
  byId("navGpo").addEventListener("click",()=>{byId("studyView").classList.add("view-hidden");byId("dutyView").classList.add("view-hidden");byId("gpoView").classList.remove("view-hidden");byId("navGpo").classList.add("active");byId("navStudy").classList.remove("active");byId("navDuty").classList.remove("active");renderGpo()});
  byId("navDuty").addEventListener("click",()=>{
